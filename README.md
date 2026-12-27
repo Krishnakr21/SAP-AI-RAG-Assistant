@@ -1,26 +1,49 @@
-# AI-Powered SAP-Integrated Document Retrieval System (RAG + Azure OpenAI)
+# SAP Document Assistant
 
-## Overview
-This project implements an AI-powered document retrieval system integrated with SAP FI/CO datasets. It leverages a **RAG (Retrieval-Augmented Generation) pipeline** along with **Azure OpenAI** to enable semantic search and automated insights from business reports and exports.
+A small web app that answers questions about SAP documents. It finds the notes closest in meaning to the question, and can use Azure OpenAI to write the answer.
 
-## Features
-- **Optimized RAG Pipeline:** Enables semantic search across SAP FI/CO datasets for fast and accurate retrieval of financial information.
-- **Flask-Based Backend:** Provides low-latency responses for financial insights using embedding retrieval.
-- **Automated Agentic Workflows:** Reduces manual effort in SAP data analysis and enhances reporting accuracy.
+The repository includes 5 short sample notes on SAP topics such as pricing, posting and order processing. It is a demo and does not connect to a live SAP system.
 
-## Technologies Used
-- Python
-- Flask
-- Azure OpenAI
-- SAP FI/CO data integration
-- Semantic search & embeddings
+## How it works
 
-## Project Highlights
-- Built an efficient retrieval system for SAP datasets.
-- Developed AI-powered automation workflows for financial reporting.
-- Leveraged ChatGPT for project design and implementation guidance.
+1. The notes in `data/sap_documents.csv` are turned into embeddings with `all-MiniLM-L6-v2`.
+2. FAISS finds the 3 notes closest to the question.
+3. If Azure OpenAI is set up, it writes an answer from those notes. If not, the app returns the notes themselves.
 
-## Getting Started
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/your-repo.git
+A request can also ask for one of three simple rule-based actions: `summarize`, `extract_financial_lines` or `run_report_simulation`.
+
+## Built with
+
+Python, Flask, FAISS, sentence-transformers and Azure OpenAI (optional)
+
+## Run it
+
+```bash
+git clone https://github.com/Krishnakr21/SAP-AI-RAG-Assistant.git
+cd SAP-AI-RAG-Assistant/SAP_RAG_Assistant
+pip install -r requirements.txt
+python app.py
+```
+
+Then open http://localhost:5001. The first start downloads the embedding model.
+
+To use Azure OpenAI, create a `.env` file in `SAP_RAG_Assistant`:
+
+```
+AZURE_OPENAI_ENDPOINT=
+AZURE_OPENAI_KEY=
+AZURE_OPENAI_DEPLOYMENT=
+```
+
+## API
+
+`POST /ask`
+
+```json
+{
+  "question": "What does FI posting need?",
+  "agent_action": "summarize"
+}
+```
+
+`agent_action` is optional.

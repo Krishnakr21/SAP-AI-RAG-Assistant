@@ -2,7 +2,7 @@
 """
 A tiny, deterministic "agent" layer that can perform small actions
 on retrieved documents. This is NOT a general LLM agent — it's a simple,
-rule-based orchestrator you can explain easily in interviews.
+rule-based set of actions.
 
 Actions implemented:
 - summarize: short summary of retrieved docs
